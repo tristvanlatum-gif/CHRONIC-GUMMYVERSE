@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Chronic Eatery</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>The Chronic Gummyverse</h1>
+    <p>Gourmet edibles crafted in small batches</p>
+  </header>
+
+  <main id="product-grid"></main>
+
+  <footer>
+    <p>© 2025 The Chronic Eatery</p>
+  </footer>
+
+  <script>
+    const phoneNumber = "27821234567"; // 👈 Replace with your WhatsApp Business number
+    fetch("products.json")
+      .then(res => res.json())
+      .then(products => {
+        const grid = document.getElementById("product-grid");
+        grid.innerHTML = products.map(p => `
+          <div class="product-card">
+            <img src="${p.image}" alt="${p.name}" />
+            <h2>${p.name}</h2>
+            <p>${p.description}</p>
+            <p><strong>R${p.price}</strong></p>
+            <a class="whatsapp-btn"
+               href="https://wa.me/${phoneNumber}?text=Hi! I’d like to order ${p.name}"
+               target="_blank">Order on WhatsApp</a>
+          </div>
+        `).join("");
+      });
+  </script>
+</body>
+</html>
